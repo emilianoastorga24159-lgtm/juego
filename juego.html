@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Atrapa la moneda</title>
+
+    <style>
+        body {
+            text-align: center;
+            background: lightblue;
+            font-family: Arial;
+        }
+
+        #jugador {
+            font-size: 40px;
+            position: absolute;
+            left: 100px;
+            top: 150px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Atrapa la moneda</h1>
+    <p>Usa las flechas para moverte</p>
+
+    <h2 id="puntos">Puntos: 0</h2>
+
+    <div id="jugador">🧑</div>
+    <div style="font-size:35px; position:absolute;
+    left:250px; top:250px;">🪙</div>
+
+    <script>
+        let x = 100;
+        let y = 150;
+        let puntos = 0;
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key == "ArrowRight") {
+                x = x + 10;
+            }
+
+            if (event.key == "ArrowLeft") {
+                x = x - 10;
+            }
+
+            if (event.key == "ArrowUp") {
+                y = y - 10;
+            }
+
+            if (event.key == "ArrowDown") {
+                y = y + 10;
+            }
+
+            document.getElementById("jugador").style.left = x + "px";
+            document.getElementById("jugador").style.top = y + "px";
+
+            if (x >= 230 && x <= 270 &&
+                y >= 230 && y <= 270) {
+
+                puntos++;
+                document.getElementById("puntos").innerHTML =
+                "Puntos: " + puntos;
+
+                x = 100;
+                y = 150;
+
+                document.getElementById("jugador").style.left = x + "px";
+                document.getElementById("jugador").style.top = y + "px";
+            }
+        });
+    </script>
+
+</body>
+</html>
